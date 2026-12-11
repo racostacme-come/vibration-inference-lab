@@ -1,0 +1,142 @@
+{
+  "scope": "Implementation baseline only; no fitted-damping or physical-validation claim",
+  "sha256": {
+    "oscillator_inference/__init__.py": "8f02a8a0ec8be7d1b8e8b695fee414d425cb7200fc8573b90bec4a827fb38cb9",
+    "oscillator_inference/__main__.py": "4962674027cff088f831dc0b28798f9791d96b35439e86592f6d31a130715d38",
+    "oscillator_inference/protocol.json": "cf461a4aa660d5282fe7afa08cc36df0d86859bbfd3e58bdf9e93290b74d9c53",
+    "tests/test_oscillator_inference.py": "8ade185fcc6e686b915efc61bf27161d948410358d26a128f6404de0ba9ecc72"
+  },
+  "transition_checks": [
+    {
+      "dt": 0.025,
+      "transition_max_error": 0.0,
+      "covariance_max_error": 2.0328790734103208e-20,
+      "euler_transition_error": 0.0012447558152529625,
+      "euler_covariance_error": 5.090038885871822e-05
+    },
+    {
+      "dt": 0.1,
+      "transition_max_error": 0.0,
+      "covariance_max_error": 1.734723475976807e-18,
+      "euler_transition_error": 0.019618488561563452,
+      "euler_covariance_error": 0.0009433365534873717
+    },
+    {
+      "dt": 0.4,
+      "transition_max_error": 2.220446049250313e-16,
+      "covariance_max_error": 6.938893903907228e-18,
+      "euler_transition_error": 0.29452164686616467,
+      "euler_covariance_error": 0.02030591317027889
+    },
+    {
+      "dt": 2.0,
+      "transition_max_error": 2.55351295663786e-15,
+      "covariance_max_error": 5.273559366969494e-16,
+      "euler_transition_error": 8.919468248967345,
+      "euler_covariance_error": 0.21047971352623843
+    },
+    {
+      "dt": 4.0,
+      "transition_max_error": 2.220446049250313e-15,
+      "covariance_max_error": 1.2490009027033011e-15,
+      "euler_transition_error": 15.231639296402212,
+      "euler_covariance_error": 0.498994632433021
+    }
+  ],
+  "times": [
+    0.0,
+    0.03,
+    0.17,
+    0.9,
+    1.7
+  ],
+  "observations": [
+    0.1,
+    null,
+    0.07,
+    null,
+    -0.12
+  ],
+  "likelihoods": {
+    "exact": {
+      "log_likelihood": 2.423194812408523,
+      "observed_count": 3,
+      "predictions": [
+        [
+          0.0,
+          0.046400000000000004
+        ],
+        [
+          0.08605251257083918,
+          0.01204069491345464
+        ],
+        [
+          0.08140323569879554,
+          0.015662740677114744
+        ],
+        [
+          -0.014460059484496676,
+          0.03954739923753327
+        ],
+        [
+          -0.05333401821316019,
+          0.030052830148753196
+        ]
+      ],
+      "final_mean": [
+        -0.10580292500493582,
+        0.03504488734490172
+      ],
+      "final_covariance": [
+        [
+          0.005037066798792017,
+          0.000319000487180147
+        ],
+        [
+          0.000319000487180147,
+          0.14424680579657542
+        ]
+      ]
+    },
+    "euler": {
+      "log_likelihood": 1.371498820664796,
+      "observed_count": 3,
+      "predictions": [
+        [
+          0.0,
+          0.046400000000000004
+        ],
+        [
+          0.08620689655172414,
+          0.012061241379310346
+        ],
+        [
+          0.08475862068965517,
+          0.016342479136132414
+        ],
+        [
+          0.01949122328108962,
+          0.09267514806201167
+        ],
+        [
+          -0.19760148452569246,
+          0.26616031244961297
+        ]
+      ],
+      "final_mean": [
+        -0.12186597880199909,
+        -0.30701200256176575
+      ],
+      "final_covariance": [
+        [
+          0.0062461077851050616,
+          -0.006389873886531014
+        ],
+        [
+          -0.006389873886531014,
+          0.6592049975619318
+        ]
+      ]
+    }
+  }
+}

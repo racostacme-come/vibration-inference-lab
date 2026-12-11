@@ -18,6 +18,7 @@ jobs:
       - run: python suite.py verify
       - run: python suite.py install
       - run: python suite.py test
+      - run: python -m oscillator_inference --check
       - run: python check_results.py
       - run: python suite.py native
       - run: python suite.py experiment

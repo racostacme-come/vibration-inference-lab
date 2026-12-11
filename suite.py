@@ -26,6 +26,7 @@ def verify():
     print(f"Verified {count} imported files against the integration manifest.")
 
 def install():
+    run([sys.executable, "-m", "pip", "install", "numpy>=1.26,<3", "scipy>=1.12,<2"])
     run([sys.executable, "-m", "pip", "install", "pytest>=8,<10", "pytest-cov>=6,<8", "pypdf>=5,<7"])
     for module in MANIFEST["modules"]:
         run([sys.executable, "-m", "pip", "install", str(ROOT / "modules" / module["id"])])

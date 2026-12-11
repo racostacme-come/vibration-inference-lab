@@ -2,6 +2,12 @@
 
 Dynamics, missing-data inference, sampling, inverse forces, coherent forecasts, dependence risk and quantization.
 
+In progress: [irregular-sampling grey-box study](docs/greybox-study.md), with an
+original Python stochastic oscillator/likelihood baseline, independent numerical
+tests and a [frozen synthetic protocol](oscillator_inference/protocol.json).
+C++ inference, ensemble experiments and a new synthesis paper are pending;
+the existing paper describes the released v0.1.0 consolidation.
+
 This major project integrates 7 previously independent research implementations into one reproducible laboratory. Full Python and C++ source, tests, datasets, documentation, licenses and component papers are included under `modules/`; no submodule downloads are required.
 
 ## Start here
