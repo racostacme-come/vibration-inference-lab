@@ -1,9 +1,9 @@
-# Irregular-sampling grey-box study: baseline, December 11
+# Irregular-sampling grey-box study: native integration, December 28
 
 Research question: how does exact versus Euler stochastic propagation affect
 damping inference and predictive uncertainty under irregular sampling and gaps?
 This original extension is in progress. The released consolidation manuscript
-remains supporting material; the new synthesis and C++ kernel are pending.
+remains supporting material; the new synthesis and fitted ensemble are pending.
 
 ## Model and contract
 
@@ -39,6 +39,9 @@ From the repository root, after `python suite.py install`:
 python -m pytest tests/test_oscillator_inference.py -q
 python -m oscillator_inference
 python -m oscillator_inference --check
+python suite.py native
+python -m pytest tests/test_native_greybox.py tests/test_greybox_sampling.py -q
+python -m oscillator_inference.native_validation --check
 ```
 
 `oscillator_inference` exposes `Oscillator`, `transition` and `likelihood`.
@@ -46,8 +49,59 @@ python -m oscillator_inference --check
 intervals, three sampling cases, two gaps, fixed initial prior and damping
 bounds. Generate exact observations once and use identical arrays for both
 methods. Report trajectory-level uncertainty, boundaries and failures. Future
-work adds native C++17 propagation/filtering, one-parameter fitting/profile,
+work adds one-parameter fitting/profile,
 paired experiments and the <=5-page synthesis. No snapshot module is modified.
+
+## Independent C++17 backend
+
+`oscillator_inference.native` exposes the same `transition` and `likelihood`
+signatures and result fields as the Python reference. The C ABI v1 is documented
+in `cpp/greybox.h`: contiguous row-major caller-owned buffers, explicit lengths,
+status codes and no exceptions or retained pointers across the boundary. The
+ctypes adapter copies inputs, checks buffer shapes and requires the actual native
+library; there is no silent reference fallback. NaN still denotes a missing
+observation, and predictive moments are returned before assimilation.
+
+The native exact solver scales h until ||hA||_1 <= 1/4, evaluates 32 Taylor
+terms for F=exp(hA), and computes the integrated Lyapunov series
+Q=h sum_{k>=0} L^k(D)/(k+1)!, where L(X)=(hA)X+X(hA)^T and D=GG^T.
+It then repeatedly doubles F,Q using their semigroup identities. This is an
+independent implementation from the Python/SciPy block exponential, without a
+third-party matrix library. Scalar-observation filtering uses the Joseph update.
+It symmetrizes within the stated tolerance but does not clip eigenvalues or add
+jitter. Finite arithmetic and covariance checks reject invalid numerical states;
+the interface does not promise accurate propagation throughout every extreme
+scale below its 1e12 upper guard. Verified dimensionless scales are explicitly
+listed in `results/greybox-native.json`.
+
+For a short Windows build directory:
+
+```powershell
+python suite.py native --build-root ../../.native-vibration
+$env:OSCILLATOR_NATIVE_LIBRARY = (Resolve-Path ../../.native-vibration/Release/greybox.dll).Path
+python -m oscillator_inference.native_validation --check
+```
+
+Without an override, the adapter searches the default `build/native` library
+and its `Release` subdirectory. A custom library path must be absolute.
+
+`sampling.py` instantiates the unchanged frozen protocol using PCG64, initial
+state normals, process normals in timestamp order, then measurement normals.
+It constructs each schedule from complete multiplier cycles, rounds timestamps
+to 12 decimal places, and includes exactly zero and the 40-second horizon.
+Closed gaps mask completed observations; irregular and irregular-gap cases use
+identical latent paths and measurement draws for a given seed. All fitting
+methods must reuse those same observations. This schedule implementation detail
+was established before fitting; no frozen parameter, seed or gap was changed.
+
+The native CLI records 36 transition cases (including near-critical damping and
+a 1000-second gap) and 18 complete trajectory comparisons at known true damping,
+using only the first frozen seed across all nine interval/sampling cases and
+both methods. Every predictive mean/variance, final state/covariance and complete
+log likelihood is compared. The largest scaled discrepancy is 2.027e-11 against
+a 1e-10 gate. Errors are scaled by max(1,abs(reference)). Source/test/protocol
+hashes bind the result; CI checks the committed result and regenerates its own
+runtime evidence. This is not a fitted-parameter or coverage experiment.
 
 ## Evidence and limits
 

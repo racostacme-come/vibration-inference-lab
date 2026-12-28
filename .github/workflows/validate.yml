@@ -17,10 +17,12 @@ jobs:
           python-version: '3.12'
       - run: python suite.py verify
       - run: python suite.py install
+      - run: python suite.py native
       - run: python suite.py test
       - run: python -m oscillator_inference --check
+      - run: python -m oscillator_inference.native_validation --check
+      - run: python -m oscillator_inference.native_validation --output validation/greybox-native.json
       - run: python check_results.py
-      - run: python suite.py native
       - run: python suite.py experiment
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()

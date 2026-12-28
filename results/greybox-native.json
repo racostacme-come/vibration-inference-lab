@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "scope": "Implementation verification at fixed true damping; one frozen seed per case. No fitted ensemble, performance or physical validity claim.",
+  "sha256": {
+    "cpp/greybox.h": "dfbc020fe05dffa376cf6381dfaaf7e6d0929b6132ddb11dbb7d34f9f936afc3",
+    "cpp/greybox.cpp": "d2bf3ba513f34beca81178c80d06c0746a16928742900d5c9729180eab6b6709",
+    "cpp/test_greybox.cpp": "ecde4277dbfc39ab8f6a6849ffa160cb3e59543edc59c525c39836ec61166547",
+    "CMakeLists.txt": "6e2d4c70d8b7ef0c3a25c0d727cc583db25be91ab89cc21f04698cf93ba5e22c",
+    "oscillator_inference/__init__.py": "8f02a8a0ec8be7d1b8e8b695fee414d425cb7200fc8573b90bec4a827fb38cb9",
+    "oscillator_inference/native.py": "4104bd3faa5cfca15331f0232b5e521ff25d6af7e28b4b4911fc8fe909cd4f64",
+    "oscillator_inference/sampling.py": "a4561fbc2e921d4544893088bf02eb46f85ffc38ca2ef2b48c2cb3655c5bc7bc",
+    "oscillator_inference/native_validation.py": "5cf33f75f8821d11a7b1b40b5fb97d518144c4cf4d21e18044655de4dbc87e89",
+    "oscillator_inference/protocol.json": "cf461a4aa660d5282fe7afa08cc36df0d86859bbfd3e58bdf9e93290b74d9c53",
+    "tests/test_native_greybox.py": "467888c13dabea253de51c87fe5a60cf31d61297e432618fb08c85c660baa69b",
+    "tests/test_greybox_sampling.py": "95d7846e43f7ac55f69321c911218827fb8c0828821614260a90a0ffdf190c7a"
+  },
+  "transition_cases": [
+    {
+      "damping": 0.0,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 0.0,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 5.293955920339377e-23,
+      "Q_reference_scaled_error": 3.944304526105059e-31,
+      "F_backend_scaled_error": 5.293955920339377e-23,
+      "Q_backend_scaled_error": 1.9852334701272664e-23
+    },
+    {
+      "damping": 0.0,
+      "dt": 0.01,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 8.673617379884035e-19
+    },
+    {
+      "damping": 0.0,
+      "dt": 0.5,
+      "F_reference_scaled_error": 1.3193836087867189e-16,
+      "Q_reference_scaled_error": 2.7755575615628914e-17,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 5.551115123125783e-17
+    },
+    {
+      "damping": 0.0,
+      "dt": 2.0,
+      "F_reference_scaled_error": 4.8410728082656966e-14,
+      "Q_reference_scaled_error": 3.885780586188048e-15,
+      "F_backend_scaled_error": 5.551115123125783e-16,
+      "Q_backend_scaled_error": 3.3306690738754696e-16
+    },
+    {
+      "damping": 0.0,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 2.0266797628498658e-11,
+      "Q_reference_scaled_error": 7.127526536366196e-13,
+      "F_backend_scaled_error": 9.769547627157697e-13,
+      "Q_backend_scaled_error": 7.060230990361158e-13
+    },
+    {
+      "damping": 0.05,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 0.05,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 1.3234889800848443e-23,
+      "Q_reference_scaled_error": 7.052966104933725e-38,
+      "F_backend_scaled_error": 1.3234889800848443e-23,
+      "Q_backend_scaled_error": 1.3234889800848443e-23
+    },
+    {
+      "damping": 0.05,
+      "dt": 0.01,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 1.734723475976807e-18,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 1.0587911840678754e-22
+    },
+    {
+      "damping": 0.05,
+      "dt": 0.5,
+      "F_reference_scaled_error": 9.704866607383396e-16,
+      "Q_reference_scaled_error": 1.1102230246251565e-16,
+      "F_backend_scaled_error": 8.31845709204291e-16,
+      "Q_backend_scaled_error": 1.1102230246251565e-16
+    },
+    {
+      "damping": 0.05,
+      "dt": 2.0,
+      "F_reference_scaled_error": 5.931207743365816e-15,
+      "Q_reference_scaled_error": 1.2177758801357186e-15,
+      "F_backend_scaled_error": 3.4149377916348553e-15,
+      "Q_backend_scaled_error": 1.4988010832439613e-15
+    },
+    {
+      "damping": 0.05,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 7.186138906385155e-55,
+      "Q_reference_scaled_error": 7.612957883143932e-15,
+      "F_backend_scaled_error": 2.340849426920247e-56,
+      "Q_backend_scaled_error": 5.981609765327365e-15
+    },
+    {
+      "damping": 0.999999,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 0.999999,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 5.293955920339377e-23,
+      "Q_reference_scaled_error": 6.617444900424222e-24,
+      "F_backend_scaled_error": 5.293955920339377e-23,
+      "Q_backend_scaled_error": 3.944304526105059e-31
+    },
+    {
+      "damping": 0.999999,
+      "dt": 0.01,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 6.776263578034403e-21,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 8.673617379884035e-19
+    },
+    {
+      "damping": 0.999999,
+      "dt": 0.5,
+      "F_reference_scaled_error": 4.440892098500626e-16,
+      "Q_reference_scaled_error": 2.7755575615628914e-17,
+      "F_backend_scaled_error": 5.551115123125783e-16,
+      "Q_backend_scaled_error": 5.551115123125783e-17
+    },
+    {
+      "damping": 0.999999,
+      "dt": 2.0,
+      "F_reference_scaled_error": 8.049116928532385e-16,
+      "Q_reference_scaled_error": 9.367506770274758e-17,
+      "F_backend_scaled_error": 2.3592239273284576e-16,
+      "Q_backend_scaled_error": 7.632783294297951e-17
+    },
+    {
+      "damping": 0.999999,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 2.0816681711721685e-17,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 1.7567357443351198e-17
+    },
+    {
+      "damping": 1.0,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 1.0,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 3.944304526105059e-31,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 3.944304526105059e-31
+    },
+    {
+      "damping": 1.0,
+      "dt": 0.01,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 8.673617379884035e-19
+    },
+    {
+      "damping": 1.0,
+      "dt": 0.5,
+      "F_reference_scaled_error": 1.4432899320127035e-15,
+      "Q_reference_scaled_error": 2.7755575615628914e-17,
+      "F_backend_scaled_error": 1.4432899320127035e-15,
+      "Q_backend_scaled_error": 1.3877787807814457e-17
+    },
+    {
+      "damping": 1.0,
+      "dt": 2.0,
+      "F_reference_scaled_error": 1.887379141862766e-15,
+      "Q_reference_scaled_error": 1.3964523981613297e-16,
+      "F_backend_scaled_error": 1.2490009027033011e-15,
+      "Q_backend_scaled_error": 5.551115123125783e-17
+    },
+    {
+      "damping": 1.0,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 3.8163916471489756e-17,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 2.848201230114005e-17
+    },
+    {
+      "damping": 1.000001,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 1.000001,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 6.617444900424222e-24,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 6.617444900424222e-24
+    },
+    {
+      "damping": 1.000001,
+      "dt": 0.01,
+      "F_reference_scaled_error": 2.220446049250313e-16,
+      "Q_reference_scaled_error": 3.3881317890172014e-21,
+      "F_backend_scaled_error": 2.220446049250313e-16,
+      "Q_backend_scaled_error": 8.673617379884035e-19
+    },
+    {
+      "damping": 1.000001,
+      "dt": 0.5,
+      "F_reference_scaled_error": 7.771561172376096e-16,
+      "Q_reference_scaled_error": 6.938893903907228e-18,
+      "F_backend_scaled_error": 7.771561172376096e-16,
+      "Q_backend_scaled_error": 6.938893903907228e-18
+    },
+    {
+      "damping": 1.000001,
+      "dt": 2.0,
+      "F_reference_scaled_error": 3.3306690738754696e-16,
+      "Q_reference_scaled_error": 1.0408340855860843e-16,
+      "F_backend_scaled_error": 6.38378239159465e-16,
+      "Q_backend_scaled_error": 3.9898639947466563e-17
+    },
+    {
+      "damping": 1.000001,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 9.020562075079397e-17,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 9.020562075079397e-17
+    },
+    {
+      "damping": 2.0,
+      "dt": 0.0,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 0.0,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 0.0
+    },
+    {
+      "damping": 2.0,
+      "dt": 1e-07,
+      "F_reference_scaled_error": 0.0,
+      "Q_reference_scaled_error": 6.617444900424222e-24,
+      "F_backend_scaled_error": 0.0,
+      "Q_backend_scaled_error": 3.944304526105059e-31
+    },
+    {
+      "damping": 2.0,
+      "dt": 0.01,
+      "F_reference_scaled_error": 1.1102230246251565e-16,
+      "Q_reference_scaled_error": 8.673617379884035e-19,
+      "F_backend_scaled_error": 1.1102230246251565e-16,
+      "Q_backend_scaled_error": 3.3881317890172014e-21
+    },
+    {
+      "damping": 2.0,
+      "dt": 0.5,
+      "F_reference_scaled_error": 7.778500066280003e-15,
+      "Q_reference_scaled_error": 3.382710778154774e-17,
+      "F_backend_scaled_error": 4.551914400963142e-15,
+      "Q_backend_scaled_error": 1.0842021724855044e-17
+    },
+    {
+      "damping": 2.0,
+      "dt": 2.0,
+      "F_reference_scaled_error": 8.770761894538737e-15,
+      "Q_reference_scaled_error": 1.3010426069826053e-16,
+      "F_backend_scaled_error": 8.382183835919932e-15,
+      "Q_backend_scaled_error": 1.0581813203458523e-16
+    },
+    {
+      "damping": 2.0,
+      "dt": 1000.0,
+      "F_reference_scaled_error": 6.621482461054257e-245,
+      "Q_reference_scaled_error": 8.066464163292153e-17,
+      "F_backend_scaled_error": 4.921752606218662e-245,
+      "Q_backend_scaled_error": 6.765421556309548e-17
+    }
+  ],
+  "trajectory_cases": [
+    {
+      "interval": 0.025,
+      "case": "regular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1601,
+      "log_likelihood": 1629.2364851636587,
+      "final_mean": [
+        -0.09703035187994548,
+        0.8526492029100172
+      ],
+      "final_covariance": [
+        [
+          0.0010277398155393263,
+          0.003591385312681333
+        ],
+        [
+          0.003591385312681333,
+          0.03264550366609082
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 2.79116847079928e-16,
+        "observed_count": 0.0,
+        "predictions": 3.3306690738754696e-16,
+        "final_mean": 5.551115123125783e-16,
+        "final_covariance": 2.0816681711721685e-17
+      }
+    },
+    {
+      "interval": 0.025,
+      "case": "regular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1601,
+      "log_likelihood": 1628.9594484695233,
+      "final_mean": [
+        -0.09470332762465292,
+        0.8724487000220887
+      ],
+      "final_covariance": [
+        [
+          0.0010435805133980727,
+          0.0036291107171155983
+        ],
+        [
+          0.0036291107171155983,
+          0.034981074959469824
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.3958215820342202e-16,
+        "observed_count": 0.0,
+        "predictions": 1.942890293094024e-16,
+        "final_mean": 1.1102230246251565e-16,
+        "final_covariance": 6.938893903907228e-18
+      }
+    },
+    {
+      "interval": 0.025,
+      "case": "irregular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1601,
+      "log_likelihood": 1628.2921022902271,
+      "final_mean": [
+        -0.07041301917731572,
+        0.850546255906399
+      ],
+      "final_covariance": [
+        [
+          0.0010426216205262565,
+          0.003638230827675357
+        ],
+        [
+          0.003638230827675357,
+          0.03279186318083515
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.3963936515040896e-16,
+        "observed_count": 0.0,
+        "predictions": 3.3306690738754696e-16,
+        "final_mean": 9.992007221626409e-16,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.025,
+      "case": "irregular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1601,
+      "log_likelihood": 1627.9725441740145,
+      "final_mean": [
+        -0.06788053568752145,
+        0.8701582518271638
+      ],
+      "final_covariance": [
+        [
+          0.0010598241859728144,
+          0.0036773382024220206
+        ],
+        [
+          0.0036773382024220206,
+          0.03526084155974466
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.3966677525178707e-16,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 0.0,
+        "final_covariance": 6.938893903907228e-18
+      }
+    },
+    {
+      "interval": 0.025,
+      "case": "irregular_gaps",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1359,
+      "log_likelihood": 1377.6613029868124,
+      "final_mean": [
+        -0.0704130191773158,
+        0.8505462559063988
+      ],
+      "final_covariance": [
+        [
+          0.0010426216205262565,
+          0.003638230827675357
+        ],
+        [
+          0.003638230827675357,
+          0.03279186318083515
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 1.0269562977782698e-15,
+        "final_mean": 1.2212453270876722e-15,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.025,
+      "case": "irregular_gaps",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 1601,
+      "observed_count": 1359,
+      "log_likelihood": 1377.3983114256487,
+      "final_mean": [
+        -0.06788053568752145,
+        0.8701582518271638
+      ],
+      "final_covariance": [
+        [
+          0.0010598241859728144,
+          0.0036773382024220206
+        ],
+        [
+          0.0036773382024220206,
+          0.03526084155974466
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 0.0,
+        "final_covariance": 6.938893903907228e-18
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "regular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 401,
+      "log_likelihood": 356.70555963319407,
+      "final_mean": [
+        -0.03068252445126371,
+        -0.29008686752802987
+      ],
+      "final_covariance": [
+        [
+          0.0023211638471167815,
+          0.0051401781191152155
+        ],
+        [
+          0.0051401781191152155,
+          0.04066633300328765
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 3.1871338881996105e-16,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 2.0816681711721685e-17,
+        "final_covariance": 6.938893903907228e-18
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "regular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 401,
+      "log_likelihood": 352.3534904510274,
+      "final_mean": [
+        -0.03723535140810258,
+        -0.31875923905118636
+      ],
+      "final_covariance": [
+        [
+          0.002495783997721203,
+          0.005392967114953088
+        ],
+        [
+          0.005392967114953088,
+          0.051684539485283745
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.6132497733468177e-16,
+        "observed_count": 0.0,
+        "predictions": 1.6653345369377348e-16,
+        "final_mean": 1.3877787807814457e-17,
+        "final_covariance": 8.673617379884035e-19
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "irregular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 401,
+      "log_likelihood": 356.96570519524676,
+      "final_mean": [
+        -0.031692581844920374,
+        -0.3052722157234596
+      ],
+      "final_covariance": [
+        [
+          0.00238029407821388,
+          0.00521068980335199
+        ],
+        [
+          0.00521068980335199,
+          0.040757758912517185
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.5924056018131154e-16,
+        "observed_count": 0.0,
+        "predictions": 1.8041124150158794e-16,
+        "final_mean": 1.6653345369377348e-16,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "irregular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 401,
+      "log_likelihood": 352.4889780769452,
+      "final_mean": [
+        -0.038861396174128204,
+        -0.33445674139798326
+      ],
+      "final_covariance": [
+        [
+          0.0025718586704216147,
+          0.005474374640514252
+        ],
+        [
+          0.005474374640514252,
+          0.05255476937864392
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 5.551115123125783e-17,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "irregular_gaps",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 339,
+      "log_likelihood": 306.72219970954114,
+      "final_mean": [
+        -0.03169258184356025,
+        -0.30527221572213764
+      ],
+      "final_covariance": [
+        [
+          0.00238029407821388,
+          0.00521068980335199
+        ],
+        [
+          0.00521068980335199,
+          0.040757758912517185
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 2.220446049250313e-16,
+        "final_mean": 1.1102230246251565e-16,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.1,
+      "case": "irregular_gaps",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 401,
+      "observed_count": 339,
+      "log_likelihood": 302.3570097789806,
+      "final_mean": [
+        -0.03886139617289013,
+        -0.3344567413969249
+      ],
+      "final_covariance": [
+        [
+          0.0025718586704216147,
+          0.005474374640514252
+        ],
+        [
+          0.005474374640514252,
+          0.05255476937864392
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 0.0,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "regular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 101,
+      "log_likelihood": 60.11596586335532,
+      "final_mean": [
+        -0.2224096649402924,
+        0.344428577353434
+      ],
+      "final_covariance": [
+        [
+          0.004201239089646236,
+          0.004651477834395472
+        ],
+        [
+          0.004651477834395472,
+          0.049740079136039596
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 2.3639069107703486e-16,
+        "observed_count": 0.0,
+        "predictions": 2.220446049250313e-16,
+        "final_mean": 5.551115123125783e-17,
+        "final_covariance": 1.734723475976807e-18
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "regular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 101,
+      "log_likelihood": 17.15891046266015,
+      "final_mean": [
+        -0.24907595446571323,
+        0.6203763037469308
+      ],
+      "final_covariance": [
+        [
+          0.005189058136464003,
+          0.005437866476297452
+        ],
+        [
+          0.005437866476297452,
+          0.11178474409160537
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 2.070477427183755e-16,
+        "observed_count": 0.0,
+        "predictions": 1.6653345369377348e-16,
+        "final_mean": 0.0,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "irregular",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 101,
+      "log_likelihood": 60.73570425617975,
+      "final_mean": [
+        -0.18124028207931073,
+        0.3498229337676788
+      ],
+      "final_covariance": [
+        [
+          0.004343344082386607,
+          0.004526187104184242
+        ],
+        [
+          0.004526187104184242,
+          0.049476161392357755
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 0.0,
+        "observed_count": 0.0,
+        "predictions": 1.4988010832439613e-15,
+        "final_mean": 1.1102230246251565e-16,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "irregular",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 101,
+      "log_likelihood": 16.044754893624216,
+      "final_mean": [
+        -0.20404738925201643,
+        0.6295224426370389
+      ],
+      "final_covariance": [
+        [
+          0.005353760266526363,
+          0.005062435510720704
+        ],
+        [
+          0.005062435510720704,
+          0.11559792966173973
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 4.4285047697578216e-16,
+        "observed_count": 0.0,
+        "predictions": 1.1102230246251565e-16,
+        "final_mean": 1.1102230246251565e-16,
+        "final_covariance": 1.3877787807814457e-17
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "irregular_gaps",
+      "method": "exact",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 84,
+      "log_likelihood": 51.505319279405214,
+      "final_mean": [
+        -0.18124028914811932,
+        0.3498229195211426
+      ],
+      "final_covariance": [
+        [
+          0.00434334408238698,
+          0.004526187104183945
+        ],
+        [
+          0.004526187104183945,
+          0.049476161392358706
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 1.3795521427710401e-16,
+        "observed_count": 0.0,
+        "predictions": 8.187894806610529e-16,
+        "final_mean": 8.326672684688674e-17,
+        "final_covariance": 6.938893903907228e-18
+      }
+    },
+    {
+      "interval": 0.4,
+      "case": "irregular_gaps",
+      "method": "euler",
+      "seed": 1101,
+      "rows": 101,
+      "observed_count": 84,
+      "log_likelihood": 13.439723656146306,
+      "final_mean": [
+        -0.20404738045353982,
+        0.6295224727288316
+      ],
+      "final_covariance": [
+        [
+          0.005353760266526556,
+          0.005062435510720682
+        ],
+        [
+          0.005062435510720682,
+          0.11559792966174082
+        ]
+      ],
+      "backend_scaled_errors": {
+        "log_likelihood": 5.286885012960454e-16,
+        "observed_count": 0.0,
+        "predictions": 6.657575879126868e-16,
+        "final_mean": 0.0,
+        "final_covariance": 2.7755575615628914e-17
+      }
+    }
+  ],
+  "maximum_scaled_error": 2.0266797628498658e-11,
+  "acceptance_tolerance": 1e-10
+}

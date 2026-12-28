@@ -3,9 +3,10 @@
 Dynamics, missing-data inference, sampling, inverse forces, coherent forecasts, dependence risk and quantization.
 
 In progress: [irregular-sampling grey-box study](docs/greybox-study.md), with an
-original Python stochastic oscillator/likelihood baseline, independent numerical
-tests and a [frozen synthetic protocol](oscillator_inference/protocol.json).
-C++ inference, ensemble experiments and a new synthesis paper are pending;
+original Python reference and independent C++17 propagation/likelihood kernels,
+numerical tests and a [frozen synthetic protocol](oscillator_inference/protocol.json).
+[Native verification](results/greybox-native.json) covers exact/Euler likelihoods
+on regular, irregular and gapped trajectories. Fitted ensemble experiments and a new synthesis paper are pending;
 the existing paper describes the released v0.1.0 consolidation.
 
 This major project integrates 7 previously independent research implementations into one reproducible laboratory. Full Python and C++ source, tests, datasets, documentation, licenses and component papers are included under `modules/`; no submodule downloads are required.
@@ -20,8 +21,9 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 python suite.py verify
 python suite.py install
-python suite.py test
 python suite.py native
+python suite.py test
+python -m oscillator_inference.native_validation --check
 python check_results.py
 python suite.py experiment
 ```
@@ -61,7 +63,7 @@ The command rejects unresolved references, overfull boxes and more than five pag
 
 Imported snapshots are pinned to original Git commits in `suite.json`, with SHA-256 for every imported file. `verify` detects unrecorded changes. Original repositories and histories remain available; this repository starts a new integration history. Intentional module changes require a documented patch record and manifest refresh. MIT notices are retained for every component; the integration layer is also MIT licensed.
 
-CI runs all component Python tests and the integration test on Linux and Windows. C++ Python extensions are built during install. `native` builds three preserved C++17 kernel tests and a new continuous rectangular-load handoff check with warnings as errors. Sanitizer and full historical reproduction campaigns are not claimed. Recorded results are synthetic numerical verification, not experimental physical validation.
+CI runs all component Python tests and the integration tests on Linux and Windows. C++ Python extensions are built during install. `native` builds three preserved C++17 kernel tests, the continuous rectangular-load handoff check, and the original grey-box shared library with its analytic invariant test, with warnings as errors. Build native before running tests. Sanitizer and full historical reproduction campaigns are not claimed. Recorded results are synthetic numerical verification, not experimental physical validation.
 
 ## Independent evidence and interpretation
 

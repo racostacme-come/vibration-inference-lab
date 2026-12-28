@@ -66,7 +66,7 @@ def experiment():
     print(json.dumps(reference_data, indent=2))
 
 def native(build_root=None):
-    """Build three preserved kernel tests and the original oscillator handoff."""
+    """Build preserved kernels, oscillator handoff and original grey-box library/tests."""
     build = Path(build_root).absolute() if build_root else ROOT / "build" / "native"
     commands = [
         ["cmake", "-S", str(ROOT), "-B", str(build), "-DBUILD_TESTING=ON", "-DCMAKE_BUILD_TYPE=Release"],
